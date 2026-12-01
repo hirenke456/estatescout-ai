@@ -20,6 +20,15 @@ def assessment_gap_percent(
         * 100
     )
 
+def calculate_gross_rental_yield(
+    purchase_price: int,
+    monthly_rent: float
+) -> float:
+    if purchase_price <= 0 or monthly_rent <=0:
+        raise ValueError("Purchase price and monthly rents must be greater than zero.")
+    return (
+      (monthly_rent*12*100)/purchase_price
+    )
 
 def main() -> None:
 
@@ -33,12 +42,13 @@ def main() -> None:
     assessment = property_data["assessed_value"]
 
     gap = assessment_gap_percent(price, assessment)
-
+    rental_yield = calculate_gross_rental_yield(price, property_data["monthly_rent"])
     print("EstateScout AI | Sample property report")
     print(f"City: {property_data['city']}")
     print(f"Asking price: CAD ${price:,}")
     print(f"Municipal assessment: CAD ${assessment:,}")
     print(f"Assessment gap: {gap:.2f}%")
+    print(f"Gross rental yield: {rental_yield:.2f}%")   
 
 
 if __name__ == "__main__":

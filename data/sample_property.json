@@ -1,5 +1,6 @@
 {
     "city": "Winnipeg",
     "asking_price": 320000,
-    "assessed_value": 474000
+    "assessed_value": 474000,
+    "monthly_rent": 2662
 }
