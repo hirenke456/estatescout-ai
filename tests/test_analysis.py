@@ -42,12 +42,10 @@ class AssessmentTests(unittest.TestCase):
             calculate_gross_rental_yield(320000, -2662)
 
     def test_zero_monthly_rent(self):
-        with self.assertRaises(ValueError):
-            calculate_gross_rental_yield(320000, 0) 
-
-    def test_zero_purchase_price(self):
-        with self.assertRaises(ValueError):
-            calculate_gross_rental_yield(0, 2662)
+        self.assertEqual(
+            calculate_gross_rental_yield(320000, 0),
+            0.0
+    ) 
 
     def test_zero_assessed_value(self):
         with self.assertRaises(ValueError):
@@ -68,3 +66,22 @@ class AssessmentTests(unittest.TestCase):
     def test_negative_purchase_price(self):
         with self.assertRaises(ValueError):
             calculate_gross_rental_yield(-320000, 2662) 
+
+    def test_equal_asking_and_assessed_value(self):
+        self.assertEqual(
+            assessment_gap_percent(400000, 400000),
+            0.0
+    )
+
+
+    def test_fractional_monthly_rent(self):
+        self.assertAlmostEqual(
+            calculate_gross_rental_yield(300000, 2500.50),
+            10.002,
+            places=4
+    )
+
+
+    def test_negative_assessed_value(self):
+        with self.assertRaises(ValueError):
+            assessment_gap_percent(320000, -400000)

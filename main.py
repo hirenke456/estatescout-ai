@@ -24,11 +24,14 @@ def calculate_gross_rental_yield(
     purchase_price: int,
     monthly_rent: float
 ) -> float:
-    if purchase_price <= 0 or monthly_rent <=0:
-        raise ValueError("Purchase price and monthly rents must be greater than zero.")
-    return (
-      (monthly_rent*12*100)/purchase_price
-    )
+
+    if purchase_price <= 0:
+        raise ValueError("Purchase price must be greater than zero.")
+
+    if monthly_rent < 0:
+        raise ValueError("Monthly rent cannot be negative.")
+
+    return (monthly_rent * 12 * 100) / purchase_price
 
 def main() -> None:
 
