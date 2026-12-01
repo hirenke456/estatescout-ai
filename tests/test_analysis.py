@@ -1,7 +1,7 @@
 import unittest
 
 from main import assessment_gap_percent
-
+from main import calculate_gross_rental_yield
 
 class AssessmentTests(unittest.TestCase):
 
@@ -21,3 +21,50 @@ class AssessmentTests(unittest.TestCase):
     def test_invalid_assessment(self):
         with self.assertRaises(ValueError):
             assessment_gap_percent(320000, 0)
+
+    def test_invalid_asking_price(self):
+        with self.assertRaises(ValueError):
+            assessment_gap_percent(-320000, 400000) 
+
+    def test_gross_rental_yield(self):
+        self.assertAlmostEqual(
+            calculate_gross_rental_yield(320000, 2662),
+            9.9825,
+            places=4
+        )
+    
+    def test_invalid_purchase_price(self):
+        with self.assertRaises(ValueError):
+            calculate_gross_rental_yield(0, 2662)
+
+    def test_invalid_monthly_rent(self):
+        with self.assertRaises(ValueError):
+            calculate_gross_rental_yield(320000, -2662)
+
+    def test_zero_monthly_rent(self):
+        with self.assertRaises(ValueError):
+            calculate_gross_rental_yield(320000, 0) 
+
+    def test_zero_purchase_price(self):
+        with self.assertRaises(ValueError):
+            calculate_gross_rental_yield(0, 2662)
+
+    def test_zero_assessed_value(self):
+        with self.assertRaises(ValueError):
+            assessment_gap_percent(320000, 0)   
+
+    def test_zero_asking_price(self):
+        with self.assertRaises(ValueError):
+            assessment_gap_percent(0, 400000)
+
+    def test_zero_both_values(self):
+        with self.assertRaises(ValueError):
+            assessment_gap_percent(0, 0)
+
+    def test_negative_both_values(self):
+        with self.assertRaises(ValueError):
+            assessment_gap_percent(-320000, -400000)
+
+    def test_negative_purchase_price(self):
+        with self.assertRaises(ValueError):
+            calculate_gross_rental_yield(-320000, 2662) 
